@@ -42,7 +42,7 @@
     const nodes = [
       { x: 60,  t: '門鎖（64 KB）', s: `單一封包 ${es.local_frame_bytes_min}～${es.local_frame_bytes_max} 位元組`, col: '#38D39F' },
       { x: 465, t: '屋內邊界閘道', s: `交握資料 ${es.upstream_handshake_crypto_bytes.toLocaleString('en-US')} 位元組`, col: '#F5B041' },
-      { x: 870, t: '雲端伺服器', s: '後量子雙向驗證簽章', col: '#5EA6FF' },
+      { x: 870, t: '雲端伺服器', s: '防量子雙向簽章驗證', col: '#5EA6FF' },
     ];
     nodes.forEach(n => {
       g.fillStyle = 'rgba(18, 30, 50, 0.95)';
