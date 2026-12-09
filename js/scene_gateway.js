@@ -35,14 +35,14 @@
     g.fillRect(0, 0, 1280, 800);
     g.fillStyle = '#5BE7D6';
     g.font = '600 28px "Consolas", "Microsoft JhengHei", sans-serif';
-    g.fillText('三節點原型 · UDP / TCP 加密攻防測試', 60, 84);
+    g.fillText('三節點原型 · 網路加密攻防測試', 60, 84);
     g.fillStyle = 'rgba(91,231,214,0.25)';
     g.fillRect(60, 104, 1160, 2);
 
     const nodes = [
-      { x: 60,  t: '門鎖（64 KB）', s: `AES-256-GCM　${es.local_frame_bytes_min}～${es.local_frame_bytes_max} B`, col: '#38D39F' },
-      { x: 465, t: '邊界閘道', s: `交握金鑰與簽章　${es.upstream_handshake_crypto_bytes.toLocaleString('en-US')} B`, col: '#F5B041' },
-      { x: 870, t: '雲端伺服器', s: 'ML-DSA-44 雙向驗章', col: '#5EA6FF' },
+      { x: 60,  t: '門鎖（64 KB）', s: `單一封包 ${es.local_frame_bytes_min}～${es.local_frame_bytes_max} 位元組`, col: '#38D39F' },
+      { x: 465, t: '屋內邊界閘道', s: `交握資料 ${es.upstream_handshake_crypto_bytes.toLocaleString('en-US')} 位元組`, col: '#F5B041' },
+      { x: 870, t: '雲端伺服器', s: '後量子雙向驗證簽章', col: '#5EA6FF' },
     ];
     nodes.forEach(n => {
       g.fillStyle = 'rgba(18, 30, 50, 0.95)';
@@ -80,7 +80,7 @@
       g.fillStyle = '#061218';
       g.font = '700 24px "Consolas", sans-serif';
       g.textAlign = 'center';
-      g.fillText(`T${i + 1}`, 60 + i * (bw + 12) + bw / 2, 636);
+      g.fillText(`${i + 1}`, 60 + i * (bw + 12) + bw / 2, 636);
       g.textAlign = 'left';
     }
     const tex = new T.CanvasTexture(c);
