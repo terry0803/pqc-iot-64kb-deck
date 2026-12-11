@@ -396,7 +396,7 @@
       root.add(gatesGrp);
       const marks = [
         /* 每一行字緊貼在自己那條線的前面（0.35 公尺），兩組之間空 2 公尺以上，才看得出哪一行是哪一條線的 */
-        { z: 18.4, len: 2.6, year: '2030', word: '棄用', col: '#F5B041', rgb: [1.0, 0.70, 0.30] },
+        { z: 18.4, len: 2.6, year: '2030', word: '淘汰', col: '#F5B041', rgb: [1.0, 0.70, 0.30] },
         { z: 12.5, len: 3.4, year: '2035', word: '禁用', col: '#FF6A5C', rgb: [1.0, 0.36, 0.28] },
       ];
       for (const mk of marks) {

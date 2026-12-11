@@ -35,14 +35,14 @@
     g.fillRect(0, 0, 1280, 800);
     g.fillStyle = '#5BE7D6';
     g.font = '600 28px "Consolas", "Microsoft JhengHei", sans-serif';
-    g.fillText('三節點原型 · 網路加密攻防測試', 60, 84);
+    g.fillText('門鎖、閘道、雲端三節點 · 網路加密攻防實測', 60, 84);
     g.fillStyle = 'rgba(91,231,214,0.25)';
     g.fillRect(60, 104, 1160, 2);
 
     const nodes = [
-      { x: 60,  t: '門鎖（64 KB）', s: `單一封包 ${es.local_frame_bytes_min}～${es.local_frame_bytes_max} 位元組`, col: '#38D39F' },
-      { x: 465, t: '屋內邊界閘道', s: `交握資料 ${es.upstream_handshake_crypto_bytes.toLocaleString('en-US')} 位元組`, col: '#F5B041' },
-      { x: 870, t: '雲端伺服器', s: '防量子雙向簽章驗證', col: '#5EA6FF' },
+      { x: 60,  t: '門鎖（64 KB）', s: `單一封包 ${es.local_frame_bytes_min} 到 ${es.local_frame_bytes_max} 位元組`, col: '#38D39F' },
+      { x: 465, t: '屋內邊界閘道', s: `建立連線資料 ${es.upstream_handshake_crypto_bytes.toLocaleString('en-US')} 位元組`, col: '#F5B041' },
+      { x: 870, t: '雲端伺服器', s: '防量子雙向數位簽章驗證', col: '#5EA6FF' },
     ];
     nodes.forEach(n => {
       g.fillStyle = 'rgba(18, 30, 50, 0.95)';

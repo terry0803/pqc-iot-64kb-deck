@@ -328,10 +328,10 @@ body.instant .el, body.instant .tag, body.instant #leaders line, body.instant #l
   font-family: var(--mono);
 }
 #scaleBar .sb-k {
-  font-size: calc(12 * var(--u)); letter-spacing: 0.18em; color: var(--ink-mute);
+  font-family: var(--sans); font-size: calc(13 * var(--u)); letter-spacing: 0.12em; color: var(--ink-mute);
 }
 #scaleBar .sb-v {
-  font-size: calc(18 * var(--u)); font-weight: 600; color: var(--cyan); min-width: calc(68 * var(--u)); text-align: right;
+  font-family: var(--sans); font-size: calc(17 * var(--u)); font-weight: 600; color: var(--cyan); min-width: calc(82 * var(--u)); text-align: right;
 }
 #scaleBar .sb-rule {
   width: calc(152 * var(--u)); height: calc(8 * var(--u));

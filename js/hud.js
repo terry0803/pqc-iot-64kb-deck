@@ -18,11 +18,11 @@
 
   /* 依據實際相機距離動態格式化光學空間尺度 */
   function formatScale(distMeters) {
-    if (distMeters >= 1000) return (distMeters / 1000).toFixed(1) + ' km';
-    if (distMeters >= 10)   return Math.round(distMeters) + ' m';
-    if (distMeters >= 1)    return distMeters.toFixed(1) + ' m';
-    if (distMeters >= 0.05) return Math.round(distMeters * 100) + ' cm';
-    return Math.max(1, Math.round(distMeters * 1000)) + ' mm';
+    if (distMeters >= 1000) return (distMeters / 1000).toFixed(1) + ' 公里';
+    if (distMeters >= 10)   return Math.round(distMeters) + ' 公尺';
+    if (distMeters >= 1)    return distMeters.toFixed(1) + ' 公尺';
+    if (distMeters >= 0.05) return Math.round(distMeters * 100) + ' 公分';
+    return Math.max(1, Math.round(distMeters * 1000)) + ' 毫米';
   }
 
   Hd.init = () => {
