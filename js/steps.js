@@ -201,7 +201,7 @@
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.keys': 0, 'micro.dieOpen': 1, 'micro.sram': 1 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 880, delay: 0.65, eyebrow: '第一個瓶頸 · 把 64 KB 拆成 64 格來算', text: '門鎖不做數位簽章，<br>記憶體勉強還塞得下', sub: `門鎖改靠預先共享金鑰認身分，密碼與緩衝佔 ${kemCryptoBufKb} KB（加 18 KB 基準共 ${pKem.total_kb} KB），<br>扣掉密碼與緩衝後，64 KB 裡最多剩 ${pKem.max_os_net_kb.toFixed(1)} KB 可放系統跟無線網路。` },
+      { t: 'title', x: 88, y: 165, w: 880, delay: 0.65, eyebrow: '第一個瓶頸 · 把 64 KB 拆成 64 格來算', text: '門鎖不做數位簽章，<br>記憶體勉強還塞得下', sub: `密碼與緩衝佔 ${kemCryptoBufKb} KB（加 18 KB 系統共 ${pKem.total_kb} KB），<br>64 KB 扣掉密碼與緩衝後，最多剩 ${pKem.max_os_net_kb.toFixed(1)} KB 給系統與網路。` },
       { t: 'points', x: 88, y: 520, w: 740, delay: 0.8, items: [
         { k: '演算法本身很小，真正佔空間的是無線網路程式', v: `新的金鑰交換計算只要 ${(pKem.crypto_peak_bytes / 1024).toFixed(1)} KB，但要把整套無線網路跑起來非常吃空間。`, tone: 'green' },
         { k: '實際上線還是會撞上兩個麻煩', v: '晶片大廠最基本的 Thread 裝置完整範例就要約 79 KB，而且雲端得替每台門鎖各管一把金鑰。', tone: 'amber' }
@@ -240,7 +240,7 @@
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.dieOpen': 1, 'micro.sram': 1, 'micro.clock': 1 }, sound: 'page'
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 900, delay: 0.35, eyebrow: '第一個瓶頸 · 用時間換空間的省記憶體寫法', text: '改用省記憶體寫法，<br>塞進去了但會變很慢', sub: `密碼與緩衝壓到 ${stkCryptoBufKb} KB（加 18 KB 基準共 ${pStk.total_kb} KB，系統上限 ${pStk.max_os_net_kb.toFixed(1)} KB），<br>48 MHz 換算平均簽一次 0.25 秒、最慢 1.36 秒，卡過 1 秒會觸發網路重傳。` },
+      { t: 'title', x: 88, y: 165, w: 900, delay: 0.35, eyebrow: '第一個瓶頸 · 用時間換空間的省記憶體寫法', text: '改用省記憶體寫法，<br>塞進去了但會變很慢', sub: `密碼與緩衝 ${stkCryptoBufKb} KB（含系統 ${pStk.total_kb} KB，系統上限 ${pStk.max_os_net_kb.toFixed(1)} KB），<br>48 MHz 換算平均 0.25 秒、最慢 1.36 秒，超 1 秒會觸發重傳。` },
       { t: 'figs', x: 88, y: 525, delay: 0.5, items: [
         { big: `${(pStk.sign_avg_ms_48mhz / 1000).toFixed(2)} 秒`, k: '平均計算數位簽章時間', v: `48 MHz 換算約 ${pStk.sign_avg_ms_48mhz} 毫秒，<br>是一般版 ${fastSignMs} 毫秒的 ${BM.ratios.dsa44_m4fstack_slowdown_vs_m4f} 倍`, tone: 'amber' },
         { big: `${(pStk.sign_max_ms_48mhz / 1000).toFixed(2)} 秒`, k: '最慢單次延遲', v: `換算約 ${MS(pStk.sign_max_ms_48mhz)} 毫秒，<br>超過 1 秒就會觸發網路重傳`, tone: 'red' }
