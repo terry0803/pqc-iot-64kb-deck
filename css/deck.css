@@ -84,8 +84,10 @@ html, body {
 #tabs {
   left: calc(88 * var(--u)); display: flex; gap: calc(20 * var(--u));
   font-size: calc(15 * var(--u)); color: var(--ink-mute); letter-spacing: 0.04em;
+  pointer-events: auto;
 }
-#tabs span { padding-bottom: calc(5 * var(--u)); border-bottom: calc(2 * var(--u)) solid transparent; }
+#tabs span { padding-bottom: calc(5 * var(--u)); border-bottom: calc(2 * var(--u)) solid transparent; cursor: pointer; transition: color 0.2s ease; }
+#tabs span:hover { color: var(--ink); }
 #tabs span b { font-family: var(--mono); margin-right: calc(6 * var(--u)); opacity: 0.6; font-weight: 500; }
 #tabs span.cur { color: var(--ink); border-bottom-color: var(--cyan); }
 
@@ -356,8 +358,11 @@ body.instant .el, body.instant .tag, body.instant #leaders line, body.instant #l
 }
 #presenter.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
 #pTimer { display: flex; align-items: center; gap: calc(14 * var(--u)); margin-bottom: calc(10 * var(--u)); }
-#pBar { flex: 1; height: calc(4 * var(--u)); background: rgba(255, 255, 255, 0.12); border-radius: 2px; position: relative; }
+#pBarWrap { flex: 1; height: calc(5 * var(--u)); background: rgba(255, 255, 255, 0.14); border-radius: 3px; overflow: hidden; display: block; }
+#pBar { display: block; width: 0%; height: 100%; background: var(--cyan); border-radius: 3px; transition: width 0.25s linear, background-color 0.25s ease; }
+#pBar.over { background: #FF5D57; }
 #pClock { font-family: var(--mono); font-size: calc(14 * var(--u)); color: var(--cyan); }
+#pClock.over { color: #FF7870; font-weight: 700; }
 #pNotes { font-size: calc(18 * var(--u)); line-height: 1.65; color: #EEF4FA; }
 #pNotes b { color: var(--cyan); margin-right: calc(10 * var(--u)); }
 
