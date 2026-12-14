@@ -219,7 +219,7 @@
   let baseMesh, cellN = 0, cellShown = null, cellClock = 0;
   const _o = new T.Object3D(), _col = new T.Color(), _wp = new T.Vector3();
 
-  C.mcuPos = () => [LOCK.x, LOCK.y - 0.004, LOCK.z + 0.005];
+  C.mcuPos = () => [LOCK.x + 0.0045, LOCK.y - 0.0085, LOCK.z + 0.005];
   C.antPos = () => [LOCK.x + 0.015, LOCK.y + 0.048, LOCK.z + 0.004];
   C.keyTop = i => { const b = keyBars[i]; return b ? [LOCK.x + b.x, LOCK.y + 0.010 + b.shown * b.pitch + 0.0015, LOCK.z + 0.0035] : [LOCK.x, LOCK.y, LOCK.z]; };
   C.slitPos = () => [LOCK.x + (FX + 5.3) * MM, LOCK.y + SLIT_Y * MM, LOCK.z + 0.004];
