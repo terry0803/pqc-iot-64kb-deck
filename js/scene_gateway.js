@@ -41,7 +41,7 @@
 
     const nodes = [
       { x: 60,  t: '門鎖（64 KB）', s: `單一封包 ${es.local_frame_bytes_min} 到 ${es.local_frame_bytes_max} 位元組`, col: '#38D39F' },
-      { x: 465, t: '屋內邊界閘道', s: `建立連線資料 ${es.upstream_handshake_crypto_bytes.toLocaleString('en-US')} 位元組`, col: '#F5B041' },
+      { x: 465, t: '屋內邊界閘道', s: `對外後量子交握 ${es.upstream_handshake_crypto_bytes.toLocaleString('en-US')} 位元組`, col: '#F5B041' },
       { x: 870, t: '雲端伺服器', s: '後量子金鑰交換與雙向簽章', col: '#5EA6FF' },
     ];
     nodes.forEach(n => {
