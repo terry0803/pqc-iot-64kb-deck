@@ -137,7 +137,7 @@
     ],
     hud: [
       { t: 'title', x: 88, y: 150, w: 820, delay: 0.9, eyebrow: '算一算時間來不來得及', text: '今天裝上去的設備，<br>2035 年全都還在用', sub: '以 2026 年安裝來算，門鎖、電表跟汽車都會用十年以上，<br>還沒等到壞掉換新，就已經撞上 2035 年的禁用期限。' },
-      { t: 'text', from: 1, x: 88, y: 520, w: 820, card: true, delay: 0.15, html: `<b>算時間（Mosca 公式）：使用年數 ＋ 更換年數 ＞ 量子電腦出現年數</b><br>拿智慧門鎖來算：<b>保守壽命 ${lockD.x_years} 年 ＋ 研發到全面換新期（假設 ${lockD.y_years} 年） ＝ ${lockD.x_plus_y} 年</b><br><b class="r">只要破密碼的量子電腦在 ${lockD.x_plus_y} 年內出來，門鎖還沒換掉就會先出事</b>` },
+      { t: 'text', from: 1, x: 88, y: 520, w: 820, card: true, delay: 0.15, html: `<b>算時間（Mosca 公式）：使用年數 ＋ 更換年數 ＞ 量子電腦出現年數</b><br>拿智慧門鎖來算：<b>保守壽命 ${lockD.x_years} 年 ＋ 全面換新期（假設 ${lockD.y_years} 年） ＝ ${lockD.x_plus_y} 年</b><br><b class="r">只要破密碼的量子電腦在 ${lockD.x_plus_y} 年內出來，門鎖還沒換掉就會先出事</b>` },
       { t: 'cite', from: 1, x: 88, y: 745, w: 760, delay: 0.25, html: `全球風險研究院 2025 年專家調查：<br>出現這類量子電腦的機率，10 年內估計 <b>${MO.z_survey.within_10_years_pct.replace('～', '% 到 ')}</b>、15 年內達 <b>${MO.z_survey.within_15_years_pct.replace('～', '% 到 ')}</b>` }
     ],
     tags: [
@@ -326,7 +326,7 @@
         { big: `${ES.legit_delivered}`, k: '筆正常通訊資料', v: '100% 加密成功送到雲端', tone: 'green' },
         { big: `${ES.attack_packets_blocked}`, k: '個惡意攻擊封包', v: '9 項攻防場景全部擋下來', tone: 'cyan' }
       ] },
-      { t: 'cite', x: 88, y: 715, w: 690, card: true, delay: 0.7, html: '<b>實際測過哪些項目：</b>重送舊封包、偷改資料、拿別台或未註冊裝置冒充、<br>一次灌 200 個垃圾封包、無權限假造開門、竄改簽章與斷電編號保護等共 12 項。' }
+      { t: 'cite', x: 88, y: 715, w: 750, card: true, delay: 0.7, html: '<b>實際測過哪些項目：</b>重送舊封包、偷改資料、拿別台或未註冊裝置冒充、<br>一次灌 200 個垃圾封包、無權限假造開門、竄改簽章與斷電編號保護等共 12 項。' }
     ]
   });
 
