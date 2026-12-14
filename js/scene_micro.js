@@ -1,7 +1,7 @@
 /* 近拍的硬體場景（固定在門上那顆門鎖的位置 LOCK = [0.62, 1.28, 0.02]）：
    門鎖 → 打開面板看到電路板 → 四疊金鑰和簽章的大小 → 64 KB 晶片（8×8 格記憶體）→ 127 B 的窄縫切成 67 片
    → 4 個重組槽被假片佔住 → 一筆資料一個訊框，穿過門送到屋裡的閘道。
-   位置、出現的時機、資料來源（data.js）沿用 Gemini 版；12/03 第三輪把畫面重做：
+   12/03 第三輪重做畫面（資料來源 data.js）：
    金屬邊框和玻璃面板的門鎖、有線路、絲印和零件的電路板、有封裝和接腳的晶片。 */
 (function () {
   'use strict';
@@ -315,7 +315,7 @@
       const mesh = (geo, mat, x, y, z, rot) => { const m = new T.Mesh(geo, mat); m.position.set(x * MM, y * MM, z * MM); if (rot) m.rotation.z = rot; pcbGrp.add(m); return m; };
       const boxmm = (w, h, t) => new T.BoxGeometry(w * MM, h * MM, t * MM);
 
-      /* 金色的表層線路：2.4 GHz 蛇形天線、饋線、往晶片的匯流排（位置同 Gemini 版） */
+      /* 金色的表層線路：2.4 GHz 蛇形天線、饋線、往晶片的匯流排 */
       const trace = (x, y, w, h) => mesh(boxmm(w, h, 0.12), gold, x, y, Z0 + 0.06);
       let ax = -11, ay = 44;
       for (let k = 0; k < 5; k++) {
