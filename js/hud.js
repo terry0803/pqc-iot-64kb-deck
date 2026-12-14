@@ -109,6 +109,13 @@
     const an = D.ACTS[step.act].split('　');
     D.$('page').innerHTML = `<b>${String(idx + 1).padStart(2, '0')} / ${D.steps.length}</b>${an[0]}<i></i>${an[1] || ''}`;
     D.$('tabs').innerHTML = step.builds.map((b, k) => b.tab ? `<span data-k="${k}"><b>${String(k + 1).padStart(2, '0')}</b>${b.tab}</span>` : '').join('');
+    D.$('tabs').querySelectorAll('span[data-k]').forEach(sp => {
+      sp.addEventListener('click', ev => {
+        ev.stopPropagation();
+        if (D.audio) D.audio.unlock();
+        D.go(D.state.step, +sp.dataset.k, { forward: true });
+      });
+    });
 
     [...D.$('chapters').children].forEach((seg, a) => {
       const all = D.steps.filter(s => s.act === a + 1);
@@ -158,11 +165,8 @@
       const lbl = (D.state.settled && b && b.scale) ? b.scale : formatScale(D.world.dist);
       if (lbl !== Hd._lastScale) { Hd.sbVal.textContent = lbl; Hd._lastScale = lbl; }
     }
-    Hd.busy = false;
   };
 
-  Hd.snap = () => {};
-  Hd.resetCounters = () => {};
   Hd.drawer = on => { const d = D.$('drawer'); d.classList.toggle('open', on == null ? !d.classList.contains('open') : on); };
   Hd.presenter = () => D.$('presenter').classList.toggle('open');
   Hd.notes = (step, b) => {
@@ -172,7 +176,11 @@
   };
   Hd.clock = (sec, total) => {
     const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
-    D.$('pClock').textContent = `${m}:${String(s).padStart(2, '0')} / ${Math.floor(total / 60)}:00`;
-    D.$('pBar').style.width = Math.min(100, 100 * sec / total) + '%';
+    const over = sec > total;
+    const ck = D.$('pClock'), br = D.$('pBar');
+    ck.textContent = `${m}:${String(s).padStart(2, '0')} / ${Math.floor(total / 60)}:00`;
+    ck.classList.toggle('over', over);
+    br.style.width = Math.min(100, 100 * sec / total) + '%';
+    br.classList.toggle('over', over);
   };
 })();
