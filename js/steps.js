@@ -72,7 +72,7 @@
     }],
     hud: [
       { t: 'title', cls: 'hero', x: 88, y: 170, w: 960, delay: 0.1, eyebrow: '物聯網應用資訊安全與風險管理　期末專題', text: '這顆 64 KB 的晶片，<br>撐得過量子時代嗎？', sub: '門鎖的網路加密想升級防量子電腦，為什麼裝不下、又該怎麼救？' },
-      { t: 'text', x: 88, y: 500, w: 860, card: true, delay: 0.2, html: `<b>這份專題做了四件事</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(4 * var(--u)) calc(18 * var(--u));margin-top:calc(6 * var(--u));font-size:calc(21 * var(--u))"><span>① 算 64 KB 記憶體裝不裝得下新加密</span><span>② 測資料切太碎會不會被假封包卡住</span><span>③ 寫出門鎖、閘道跟雲端三節點程式</span><span>④ 盤點架構改變後的風險跟防守方法</span></div><span style="display:block;height:calc(16 * var(--u))"></span><b>主要結論</b><br><span style="font-size:calc(21 * var(--u))">64 KB 的舊門鎖靠自己跑不動後量子新加密，資料切太碎也很容易被假封包卡住。<br>已裝好的舊門鎖先靠屋內邊界閘道保護，新買的直接選 128 KB 以上記憶體。</span>` },
+      { t: 'text', x: 88, y: 500, w: 860, card: true, delay: 0.2, html: `<b>這份專題做了四件事</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(4 * var(--u)) calc(18 * var(--u));margin-top:calc(6 * var(--u));font-size:calc(21 * var(--u))"><span>① 算 64 KB 記憶體裝不裝得下新加密</span><span>② 測資料切太碎會不會被假封包卡住</span><span>③ 寫出門鎖、閘道跟雲端三節點程式</span><span>④ 盤點架構改變後的風險跟防守方法</span></div><span style="display:block;height:calc(16 * var(--u))"></span><b>主要結論</b><br><span style="font-size:calc(21 * var(--u))">64 KB 的舊門鎖很難靠自己跑後量子新加密，資料切太碎也很容易被假封包卡住。<br>已裝好的舊門鎖先靠屋內邊界閘道保護，新買的直接選 128 KB 以上記憶體。</span>` },
       { t: 'cite', x: 88, y: 830, card: true, delay: 0.25, html: '<b>林廷叡　蔡語涵　陳緯哲</b><br>授課教師：邱建樺教授　｜　課號 MI5124701' }
     ]
   });
@@ -104,7 +104,7 @@
     }],
     hud: [
       { t: 'title', x: 88, y: 165, w: 840, delay: 0.7, eyebrow: '為什麼不能等以後再處理', text: '量子電腦還沒出來，<br>為什麼現在就要擔心？', sub: '駭客今天就能先偷存加密資料，等以後量子電腦出來再解開，<br>而且門鎖一裝上去就是十年，等到出事才想換也來不及。' },
-      { t: 'points', x: 88, y: 515, w: 565, delay: 0.85, items: [
+      { t: 'points', x: 88, y: 515, w: 610, delay: 0.85, items: [
         { k: '現在被偷存的資料，以後會被看光', v: '雖然資料內容鎖得住，但開頭交換金鑰用的是舊公開金鑰，<br>以後量子電腦一算破這層公開金鑰，今天偷存的紀錄就會全曝光。', tone: 'amber' },
         { k: '以後量子電腦一出來，駭客就能遠端開門', v: '雲端下指令時用來證明身分的「數位簽章」會被算破偽造，<br>大門上如果還是舊門鎖，就會被假冒指令直接打開。', tone: 'red' }
       ] }
@@ -136,7 +136,7 @@
       { tab: '算時間來不來得及', cam: CAM.s05, dur: 0.8, scale: '10 公尺', set: { 'env.macro': 1, 'macro.gates': 1 }, sound: 'page' }
     ],
     hud: [
-      { t: 'title', x: 88, y: 150, w: 820, delay: 0.9, eyebrow: '算一算時間來不來得及', text: '今天裝上去的設備，<br>2035 年全都還在用', sub: '門鎖、電表跟汽車買了都會用超過十年，<br>還沒等到壞掉換新，就已經撞上 2035 年的禁用期限。' },
+      { t: 'title', x: 88, y: 150, w: 820, delay: 0.9, eyebrow: '算一算時間來不來得及', text: '今天裝上去的設備，<br>2035 年全都還在用', sub: '門鎖、電表跟汽車買了都會用十年以上，<br>還沒等到壞掉換新，就已經撞上 2035 年的禁用期限。' },
       { t: 'text', from: 1, x: 88, y: 520, w: 800, card: true, delay: 0.15, html: `<b>算時間（Mosca 公式）：使用年數 ＋ 更換年數 ＞ 量子電腦出現年數</b><br>拿智慧門鎖來算：<b>保守估計用 ${lockD.x_years} 年 ＋ 全面更換要 ${lockD.y_years} 年 ＝ ${lockD.x_plus_y} 年</b><br><b class="r">只要破密碼的量子電腦在 ${lockD.x_plus_y} 年內出來，門鎖還沒換掉就會先出事</b>` },
       { t: 'cite', from: 1, x: 88, y: 720, w: 760, delay: 0.25, html: `全球風險研究院 2025 年專家調查：<br>出現這類量子電腦的機率，10 年內估計 <b>${MO.z_survey.within_10_years_pct.replace('～', '% 到 ')}</b>、15 年內達 <b>${MO.z_survey.within_15_years_pct.replace('～', '% 到 ')}</b>` }
     ],
@@ -181,7 +181,7 @@
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.keys': 1 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 840, delay: 0.65, eyebrow: '實際量測新舊密碼大小 · 美國後量子新標準', text: '換成後量子新加密，<br>體積放大到近 40 倍', sub: '我們照美國新標準跑程式實測，公開金鑰跟數位簽章放大到近 40 倍，<br>不只無線傳輸要切很多片，晶片計算跟放憑證的空間也很吃緊。' },
+      { t: 'title', x: 88, y: 165, w: 840, delay: 0.65, eyebrow: '實際量測新舊密碼大小 · 美國後量子新標準', text: '換成後量子新加密，<br>體積放大到近 40 倍', sub: '我們照美國新標準實測，公開金鑰跟數位簽章放大到近 40 倍，<br>不只無線傳輸要切很多片，晶片計算跟放憑證的空間也很吃緊。' },
       { t: 'legend', x: 88, y: 525, card: true, delay: 0.85, items: [
         { big: `${BM.ratios.kem768_pk_vs_x25519} 倍`, v: `交換連線金鑰用的公開金鑰<br>從 ${kx.pk_bytes} 放大到 ${N0(kmm.pk_bytes)} 位元組`, tone: 'green' },
         { big: `${BM.ratios.dsa44_sig_vs_ed25519} 倍`, v: `用來確認身分的數位簽章<br>從 ${ed.sig_bytes} 放大到 ${N0(md.sig_bytes)} 位元組`, tone: 'red' }
@@ -201,7 +201,7 @@
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.keys': 0, 'micro.dieOpen': 1, 'micro.sram': 1 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 800, delay: 0.65, eyebrow: '第一個瓶頸 · 把 64 KB 拆成 64 格來算', text: '門鎖不做數位簽章，<br>記憶體勉強還塞得下', sub: `門鎖改靠預先共享金鑰認身分，密碼與暫存只佔 ${kemCryptoBufKb} KB（含預設<br>系統共 ${pKem.total_kb} KB），64 KB 裡最多剩 ${pKem.max_os_net_kb.toFixed(1)} KB 給系統與網路。` },
+      { t: 'title', x: 88, y: 165, w: 800, delay: 0.65, eyebrow: '第一個瓶頸 · 把 64 KB 拆成 64 格來算', text: '門鎖不做數位簽章，<br>記憶體勉強還塞得下', sub: `門鎖改靠預先共享金鑰認身分，密碼與暫存只佔 ${kemCryptoBufKb} KB，<br>含預設系統共 ${pKem.total_kb} KB，64 KB 裡最多剩 ${pKem.max_os_net_kb.toFixed(1)} KB 給系統與網路。` },
       { t: 'points', x: 88, y: 520, w: 730, delay: 0.8, items: [
         { k: '演算法本身很小，真正佔空間的是無線網路程式', v: `新的金鑰交換計算只要 ${(pKem.crypto_peak_bytes / 1024).toFixed(1)} KB，但要把整套無線網路跑起來非常吃空間。`, tone: 'green' },
         { k: '實際上線還是會撞上兩個麻煩', v: '大廠在 256 KB 晶片全開的無線範例約 79 KB，雲端也得替每台門鎖保管金鑰。', tone: 'amber' }
@@ -242,8 +242,8 @@
     hud: [
       { t: 'title', x: 88, y: 165, w: 800, delay: 0.35, eyebrow: '第一個瓶頸 · 硬把程式壓小塞進去的代價', text: '改用省記憶體寫法，<br>塞進去了但會變很慢', sub: `密碼與暫存壓到 ${stkCryptoBufKb} KB，含系統共 ${pStk.total_kb} KB、最多剩 ${pStk.max_os_net_kb.toFixed(1)} KB，<br>代價是算一次數位簽章平均要 0.25 秒，最慢更會卡住 1.36 秒。` },
       { t: 'figs', x: 88, y: 525, delay: 0.5, items: [
-        { big: `${(pStk.sign_avg_ms_48mhz / 1000).toFixed(2)} 秒`, k: '平均計算數位簽章時間', v: `換算約 ${pStk.sign_avg_ms_48mhz} 毫秒，耗時是一般版 ${fastSignMs} 毫秒的 ${BM.ratios.dsa44_m4fstack_slowdown_vs_m4f} 倍`, tone: 'amber' },
-        { big: `${(pStk.sign_max_ms_48mhz / 1000).toFixed(2)} 秒`, k: '最慢單次延遲', v: `換算約 ${MS(pStk.sign_max_ms_48mhz)} 毫秒，算到不合條件重試會卡住`, tone: 'red' }
+        { big: `${(pStk.sign_avg_ms_48mhz / 1000).toFixed(2)} 秒`, k: '平均計算數位簽章時間', v: `換算約 ${pStk.sign_avg_ms_48mhz} 毫秒，<br>耗時是一般版 ${fastSignMs} 毫秒的 ${BM.ratios.dsa44_m4fstack_slowdown_vs_m4f} 倍`, tone: 'amber' },
+        { big: `${(pStk.sign_max_ms_48mhz / 1000).toFixed(2)} 秒`, k: '最慢單次延遲', v: `換算約 ${MS(pStk.sign_max_ms_48mhz)} 毫秒，<br>算到不合條件重試會卡住`, tone: 'red' }
       ] },
       SRAM_LEGEND(0.55)
     ]
@@ -286,7 +286,7 @@
         { big: `${Math.round(aCl.success_pct)}%`, k: `舊版加密只切 ${FL.classical.total_frags} 片`, v: '重傳四輪內順利連上線的成功率', tone: 'amber' },
         { big: `${Math.round(aPq.success_pct)}%`, k: `後量子加密要切 ${FL.pqc_compact.total_frags} 片`, v: '缺片的正常封包跟假碎片搶這 4 格', tone: 'red' }
       ] },
-      { t: 'cite', x: 88, y: 735, w: 465, card: true, delay: 0.75, html: '<b>就算改成「滿了踢掉最舊那格」也不夠</b><br>單丟假的第一片雖會被踢掉，但碎片只靠全屋<br>共用無線密碼保護，改塞重複假片段照樣斷線。' }
+      { t: 'cite', x: 88, y: 735, w: 465, card: true, delay: 0.75, html: '<b>就算改成「滿了踢掉最舊那格」也不夠</b><br>單丟假的第一片雖會被踢掉，<br>但碎片只靠全屋共用無線密碼保護，<br>改塞重複假片段照樣斷線。' }
     ],
     tags: [{ at: () => D.MICRO.slotPos(), dx: -16, dy: -68, align: 'r', tone: 'red', text: '4 個重組槽滿了就丟棄新封包', sub: `逾時 ${s60.timeout} 秒，新來的正常封包直接被丟掉` }]
   });
