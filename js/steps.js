@@ -71,9 +71,9 @@
       set: { 'env.macro': 1, 'macro.net': 0, 'macro.gates': 0, 'macro.tap': 0, 'macro.xray': 0, 'macro.roofCut': 0 }
     }],
     hud: [
-      { t: 'title', cls: 'hero', x: 88, y: 165, w: 980, delay: 0.1, eyebrow: '物聯網應用資訊安全與風險管理　期末專題', text: '這顆 64 KB 的晶片，<br>撐得過量子時代嗎？', sub: 'iMessage、Chrome 都已開始升級後量子加密，但門鎖晶片只有 64 KB，為什麼裝不下、又該怎麼救？' },
+      { t: 'title', cls: 'hero', x: 88, y: 155, w: 980, delay: 0.1, eyebrow: '物聯網應用資訊安全與風險管理　期末專題', text: '這顆 64 KB 的晶片，<br>撐得過量子時代嗎？', sub: 'iMessage、Chrome 都已升級後量子加密，但 64 KB 門鎖要怎麼跟上？' },
       { t: 'text', x: 88, y: 495, w: 860, card: true, delay: 0.2, html: `<b>這份專題做了四件事</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(4 * var(--u)) calc(18 * var(--u));margin-top:calc(6 * var(--u));font-size:calc(21 * var(--u))"><span>① 算 64 KB 記憶體裝不裝得下新加密</span><span>② 測資料切太碎會不會被假封包卡住</span><span>③ 寫出門鎖、閘道、雲端三方連線程式</span><span>④ 算出改用閘道後的新風險跟防守方法</span></div><span style="display:block;height:calc(16 * var(--u))"></span><b>主要結論</b><br><span style="font-size:calc(21 * var(--u))">64 KB 的舊門鎖很難靠自己跑後量子加密，資料切太碎也很容易被假封包卡住。<br>已裝好的舊門鎖先靠屋內邊界閘道保護，新買的直接選 128 KB 以上記憶體。</span>` },
-      { t: 'cite', x: 88, y: 830, card: true, delay: 0.25, html: '<b>林廷叡　蔡語涵　陳緯哲</b><br>授課教師：邱建樺教授　｜　課號 MI5124701' }
+      { t: 'cite', x: 88, y: 825, card: true, delay: 0.25, html: '<b>林廷叡　蔡語涵　陳緯哲</b><br>授課教師：邱建樺教授　｜　課號 MI5124701' }
     ]
   });
 
@@ -138,12 +138,12 @@
     hud: [
       { t: 'title', x: 88, y: 150, w: 820, delay: 0.9, eyebrow: '算一算時間來不來得及', text: '今天裝上去的設備，<br>2035 年全都還在用', sub: '以 2026 年安裝來算，門鎖、電表跟汽車都會用十年以上，<br>還沒等到壞掉換新，就已經撞上 2035 年的禁用期限。' },
       { t: 'text', from: 1, x: 88, y: 520, w: 820, card: true, delay: 0.15, html: `<b>算時間（Mosca 公式）：使用年數 ＋ 更換年數 ＞ 量子電腦出現年數</b><br>拿智慧門鎖來算：<b>保守壽命 ${lockD.x_years} 年 ＋ 研發到全面換新期（假設 ${lockD.y_years} 年） ＝ ${lockD.x_plus_y} 年</b><br><b class="r">只要破密碼的量子電腦在 ${lockD.x_plus_y} 年內出來，門鎖還沒換掉就會先出事</b>` },
-      { t: 'cite', from: 1, x: 88, y: 720, w: 760, delay: 0.25, html: `全球風險研究院 2025 年專家調查：<br>出現這類量子電腦的機率，10 年內估計 <b>${MO.z_survey.within_10_years_pct.replace('～', '% 到 ')}</b>、15 年內達 <b>${MO.z_survey.within_15_years_pct.replace('～', '% 到 ')}</b>` }
+      { t: 'cite', from: 1, x: 88, y: 745, w: 760, delay: 0.25, html: `全球風險研究院 2025 年專家調查：<br>出現這類量子電腦的機率，10 年內估計 <b>${MO.z_survey.within_10_years_pct.replace('～', '% 到 ')}</b>、15 年內達 <b>${MO.z_survey.within_15_years_pct.replace('～', '% 到 ')}</b>` }
     ],
     tags: [
-      { at: () => D.MACRO.meterPos(), dx: 55, dy: -115, align: 'l', text: '智慧電表', sub: `規劃使用 ${meter.x_years} 年，會用到 ${meter.retire_year_if_installed_2026} 年` },
+      { at: () => D.MACRO.meterPos(), dx: 55, dy: -125, align: 'l', text: '智慧電表', sub: `規劃使用 ${meter.x_years} 年，會用到 ${meter.retire_year_if_installed_2026} 年` },
       { at: () => D.MACRO.lockPos(),  dx: -20, dy: 145, align: 'c', tone: 'green', text: '智慧門鎖', sub: `保守估計 ${lockD.x_years} 年，會用到 ${lockD.retire_year_if_installed_2026} 年` },
-      { at: () => D.MACRO.carPos(),   dx: -6, dy: -150, align: 'l', text: '車用電子系統', sub: `平均車齡 12.8 年，會用到 ${car.retire_year_if_installed_2026} 年` }
+      { at: () => D.MACRO.carPos(),   dx: -6, dy: -130, align: 'l', text: '車用電子系統', sub: `平均車齡 12.8 年，會用到 ${car.retire_year_if_installed_2026} 年` }
     ]
   });
 
@@ -155,8 +155,8 @@
       { tab: '拆開外殼看電路板', cam: CAM.s06b, dur: 1.7, scale: '12 公分', set: { 'env.macro': 0.1, 'env.microKey': 1.0, 'micro.open': 1 }, sound: 'thud' }
     ],
     hud: [
-      { t: 'title', x: 88, y: 170, w: 840, delay: 0.75, eyebrow: '直接更新舊門鎖行不行？先拆開看硬體', text: '門鎖裡面只有一顆<br>64 KB 的超小晶片', sub: `為了省錢、讓電池撐一兩年，門鎖用的是超省電的小晶片，<br>走智慧家庭常見的省電無線網路（Thread），一包最多 ${FR.sizes.phy_max} 位元組（約四十幾個中文字）。` },
-      { t: 'points', from: 1, x: 88, y: 525, w: 760, delay: 0.25, items: [
+      { t: 'title', x: 88, y: 165, w: 840, delay: 0.75, eyebrow: '直接更新舊門鎖行不行？先拆開看硬體', text: '門鎖裡面只有一顆<br>64 KB 的超小晶片', sub: `為了省錢並讓電池撐一兩年，門鎖用的是超省電小晶片，<br>走智慧家庭省電網路 Thread，每包最多 ${FR.sizes.phy_max} 位元組（約四十多字）。` },
+      { t: 'points', from: 1, x: 88, y: 530, w: 760, delay: 0.25, items: [
         { k: '第一個瓶頸：晶片記憶體只有 64 KB', v: '作業系統、無線網路程式、暫存收發資料的空間跟加密計算，全都擠在一起。', tone: 'cyan' },
         { k: `第二個瓶頸：無線封包一次最多 ${FR.sizes.phy_max} 位元組`, v: '資料超過這個大小就得一片片切碎，送進晶片裡僅有的 4 格拼裝暫存區（重組槽）。', tone: 'amber' }
       ] }
@@ -258,7 +258,7 @@
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.dieOpen': 1, 'micro.sram': 0, 'micro.clock': 0, 'micro.frag': 1, 'micro.flood': 1, 'micro.slots': 1 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 840, delay: 0.55, eyebrow: `第二個瓶頸 · 無線封包一次最多 ${FR.sizes.phy_max} 位元組`, text: `記憶體就算塞進去，<br>傳一筆回應要切 ${FL.pqc_compact.total_frags} 片`, sub: `一個無線封包扣掉標頭跟加密後，每片只剩 ${FR.sizes.frag_payload} 位元組資料。<br>只要空中干擾讓 1% 碎片不見，第一輪收齊機率只剩 ${q1.pqc_compact.first_round_all_pct.toFixed(1)}%。` },
+      { t: 'title', x: 88, y: 165, w: 860, delay: 0.55, eyebrow: `第二個瓶頸 · 無線封包一次最多 ${FR.sizes.phy_max} 位元組`, text: `記憶體就算塞進去，<br>傳一筆回應要切 ${FL.pqc_compact.total_frags} 片`, sub: `每片扣掉標頭跟加密後，實際只剩 ${FR.sizes.frag_payload} 位元組能裝資料。<br>只要空中干擾讓 1% 碎片不見，第一輪收齊只剩 ${q1.pqc_compact.first_round_all_pct.toFixed(1)}%。` },
       { t: 'figs', x: 88, y: 515, delay: 0.7, items: [
         { big: `${FL.pqc_compact.total_frags} 片`, k: `雲端 ${N0(FL.pqc_compact.bytes)} 位元組連線回應`, v: `含金鑰與簽章，先拆 ${FL.pqc_compact.ip_packets} 個上層封包再切 ${FL.pqc_compact.total_frags} 片`, tone: 'amber' },
         { big: `${q1.pqc_compact.first_round_all_pct.toFixed(1)}%`, k: '第一輪完整收齊機率', v: '只要漏掉任何 1 片，整包就得等重傳', tone: 'red' }
@@ -267,8 +267,8 @@
     ],
     tags: [
       { at: () => D.MICRO.slitPos(), dx: 44, dy: -64, align: 'l', tone: 'amber', text: `無線封包上限 ${FR.sizes.phy_max} 位元組`, sub: `扣掉標頭加密，每片只載 ${FR.sizes.frag_payload} 位元組` },
-      { at: () => D.MICRO.packetPos(), dx: -46, dy: -34, align: 'r', text: `${N0(FL.pqc_compact.bytes)} 位元組雲端回應`, sub: '含金鑰與簽章（已省去憑證鏈）' },
-      { at: () => D.MICRO.slotPos(), dx: -18, dy: -66, align: 'r', text: `僅 ${s60.slots} 個封包重組槽`, sub: '收齊碎片拼回原狀才能驗證簽章' }
+      { at: () => D.MICRO.packetPos(), dx: 24, dy: -34, align: 'l', text: `${N0(FL.pqc_compact.bytes)} 位元組雲端回應`, sub: '含金鑰與簽章（已省去憑證鏈）' },
+      { at: () => D.MICRO.slotPos(), dx: 36, dy: -34, align: 'l', text: `僅 ${s60.slots} 個封包重組槽`, sub: '收齊碎片拼回原狀才能驗證簽章' }
     ]
   });
 
@@ -281,14 +281,14 @@
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.dieOpen': 1, 'micro.sram': 0, 'micro.frag': 1, 'micro.flood': 1, 'micro.slots': 1, 'micro.attack': 1 }, sound: 'alert'
     }],
     hud: [
-      { t: 'title', x: 88, y: 160, w: 860, delay: 0.5, eyebrow: '第二個瓶頸 · 封包重組槽被假碎片卡滿', text: '駭客只要丟假碎片，<br>就能卡滿門鎖重組槽', sub: `拔一顆同網路舊燈泡就能讀出全屋共用無線密碼，讓假碎片通過底層檢查；<br>逾時 ${s60.timeout} 秒、每 ${Math.round(1 / aPq.attack_pps)} 秒隨機丟 1 個假的第一片與 1% 掉片下，殘片與假片搶滿 4 格。` },
-      { t: 'figs', x: 88, y: 505, delay: 0.65, items: [
+      { t: 'title', x: 88, y: 160, w: 860, delay: 0.5, eyebrow: '第二個瓶頸 · 封包重組槽被假碎片卡滿', text: '駭客只要丟假碎片，<br>就能卡滿門鎖重組槽', sub: `拆舊燈泡即可讀出全屋無線密碼，讓假碎片通過底層檢查；<br>逾時 ${s60.timeout} 秒、每 ${Math.round(1 / aPq.attack_pps)} 秒隨機假首片加 1% 掉片，殘片與假片搶滿 4 格。` },
+      { t: 'figs', x: 88, y: 515, delay: 0.65, items: [
         { big: `${Math.round(aCl.success_pct)}%`, k: `舊版加密只切 ${FL.classical.total_frags} 片`, v: '很快拼完不佔格，四輪內連上成功率', tone: 'amber' },
         { big: `${Math.round(aPq.success_pct)}%`, k: `後量子加密要切 ${FL.pqc_compact.total_frags} 片`, v: '缺片封包與假碎片互搶 4 格，四輪成功率', tone: 'red' }
       ] },
-      { t: 'cite', x: 88, y: 735, w: 480, card: true, delay: 0.75, html: '<b>就算改成「滿了踢掉最舊那格」也不夠</b><br>單丟假的第一片雖然會被踢掉，<br>但碎片只靠全屋共用無線密碼保護，<br>改塞位置重疊的假碎片一樣會作廢斷線。' }
+      { t: 'cite', x: 88, y: 745, w: 480, card: true, delay: 0.75, html: '<b>就算改成「滿了踢掉最舊那格」也不夠</b><br>單丟假的第一片雖然會被踢掉，<br>但碎片只靠全屋共用無線密碼保護，<br>改塞位置重疊的假碎片一樣會作廢斷線。' }
     ],
-    tags: [{ at: () => D.MICRO.slotPos(), dx: -16, dy: -68, align: 'r', tone: 'red', text: '4 個重組槽滿了就拒收新封包', sub: `逾時 ${s60.timeout} 秒，新來的正常碎片直接被彈開` }]
+    tags: [{ at: () => D.MICRO.slotPos(), dx: 36, dy: -34, align: 'l', tone: 'red', text: '4 個重組槽滿了就拒收新封包', sub: `逾時 ${s60.timeout} 秒，新來的正常碎片直接被彈開` }]
   });
 
   /* ===== 13 邊界閘道解法（第三段開始） ===== */
@@ -301,15 +301,15 @@
         set: { 'env.macro': 0.15, 'env.microKey': 0, 'env.gwKey': 1.0, 'macro.xray': 1, 'micro.xray': 1, 'micro.pulse': 1, 'gw.tb': 0 }, sound: 'page' }
     ],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 840, delay: 0.55, eyebrow: '我們的過渡解法 · 屋內邊界閘道', text: '門鎖只送一個小封包，<br>後量子加密交給閘道', sub: `安裝時實體寫入每台專屬對稱金鑰（AES-256），只送 ${fB}的單一封包<br>（附遞增編號防重送），免切片、門鎖含系統只需 ${pEdge.total_kb} KB。` },
-      { t: 'points', from: 1, x: 88, y: 520, w: 760, delay: 0.25, items: [
+      { t: 'title', x: 88, y: 165, w: 880, delay: 0.55, eyebrow: '我們的過渡解法 · 屋內邊界閘道', text: '門鎖只送一個小封包，<br>後量子加密交給閘道', sub: `安裝時寫入每台專屬 AES-256 金鑰，只送 ${fB} 單一封包，<br>加上遞增編號防重送，免切片、門鎖含系統只需 ${pEdge.total_kb} KB。` },
+      { t: 'points', from: 1, x: 88, y: 525, w: 760, delay: 0.25, items: [
         { k: '屋內邊界閘道先解開檢查，再換後量子加密送往雲端', v: '每台門鎖獨立一把金鑰，被拆一台不波及別台；代價是過渡期閘道看得到回報內容。', tone: 'green' },
         { k: '開門指令由屋主手機直接跟門鎖驗證授權碼', v: '手機配門鎖隨機挑戰值、用獨立金鑰簽一次性驗證碼，閘道被駭也假造或重播不了。', tone: 'cyan' }
       ] }
     ],
     tags: [
       { to: 0, at: () => D.MICRO.framePos(), w: () => D.MICRO.frameOn(), dx: -44, dy: 0, align: 'r', tone: 'green', text: `單一封包 ${fB}`, sub: '直接穿過 127 B 天線窄縫，免切片' },
-      { from: 1, at: () => D.GW.topPos(), dx: -18, dy: -104, align: 'r', tone: 'green', text: '屋內邊界閘道', sub: '插家裡插座，搭配安全晶片跟安全開機' }
+      { from: 1, at: () => D.GW.topPos(), dx: 24, dy: -112, align: 'l', tone: 'green', text: '屋內邊界閘道', sub: '插家裡插座，搭配安全晶片跟安全開機' }
     ]
   });
 
@@ -321,12 +321,12 @@
       set: { 'env.macro': 0.15, 'env.gwKey': 1.0, 'macro.xray': 1, 'micro.xray': 1, 'micro.pulse': 1, 'gw.tb': 0 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 940, delay: 0.4, eyebrow: '程式實作驗證 · 門鎖、屋內邊界閘道、雲端三方對測', text: `三方連線模擬實測，<br>${ES.tests_total} 項測試全部過關`, sub: '我們在電腦上寫出門鎖、屋內邊界閘道跟雲端三個程式模擬網路對測，<br>包含手機遠端授權開門，以及換電池斷電重開機後編號不歸零撞號。' },
-      { t: 'figs', x: 88, y: 495, delay: 0.55, items: [
+      { t: 'title', x: 88, y: 165, w: 940, delay: 0.4, eyebrow: '程式實作驗證 · 門鎖、屋內邊界閘道、雲端三方對測', text: `三方連線模擬實測，<br>${ES.tests_total} 項測試全部過關`, sub: '在電腦上寫出門鎖、屋內閘道跟雲端三個程式模擬對測，<br>包含手機遠端授權開門，與換電池斷電後編號不歸零撞號。' },
+      { t: 'figs', x: 88, y: 515, delay: 0.55, items: [
         { big: `${ES.legit_delivered}`, k: '筆正常通訊資料', v: '100% 加密成功送到雲端', tone: 'green' },
         { big: `${ES.attack_packets_blocked}`, k: '個惡意攻擊封包', v: '9 項攻防場景全部擋下來', tone: 'cyan' }
       ] },
-      { t: 'cite', x: 88, y: 695, w: 690, card: true, delay: 0.7, html: '<b>實際測過哪些項目：</b>重送舊封包、偷改資料、拿別台或未註冊裝置冒充、<br>一次灌 200 個垃圾封包、無權限假造開門、竄改簽章與斷電編號保護等共 12 項。' }
+      { t: 'cite', x: 88, y: 715, w: 690, card: true, delay: 0.7, html: '<b>實際測過哪些項目：</b>重送舊封包、偷改資料、拿別台或未註冊裝置冒充、<br>一次灌 200 個垃圾封包、無權限假造開門、竄改簽章與斷電編號保護等共 12 項。' }
     ]
   });
 
@@ -339,8 +339,8 @@
       set: { 'env.macro': 0.6, 'env.gwKey': 1.0, 'macro.xray': 0, 'macro.roofCut': 1, 'micro.xray': 0, 'micro.open': 0, 'micro.pulse': 1, 'gw.tb': 1, 'gw.up': 0.15 }, sound: 'alert'
     }],
     hud: [
-      { t: 'title', x: 88, y: 155, w: 840, delay: 0.6, eyebrow: '看清楚風險變化 · 三道信任邊界與威脅盤點', text: '門鎖的弱點消除了，<br>風險改集中到閘道', sub: '先切三道信任邊界並盤點威脅，門鎖無線通訊三個弱點全數拿掉，<br>風險集中到能定期更新軟體、也能加裝安全晶片的屋內邊界閘道。' },
-      { t: 'figs', x: 88, y: 495, delay: 0.75, items: [
+      { t: 'title', x: 88, y: 155, w: 780, delay: 0.6, eyebrow: '看清楚風險變化 · 三道信任邊界與威脅盤點', text: '門鎖的弱點消除了，<br>風險改集中到閘道', sub: '先切三道信任邊界並盤點威脅，門鎖無線通訊三個弱點全數拿掉，<br>風險集中到能定期更新軟體、也能加裝安全晶片的屋內邊界閘道。' },
+      { t: 'figs', x: 88, y: 505, delay: 0.75, items: [
         { big: '移除', k: '門鎖原本的三個弱點', v: `重組槽卡滿、先偷存再解密、假冒簽章<br>原本 CVSS 嚴重度 ${C1(cv.reasm_dos.base)} 到 ${C1(cv.forgery.base)} 分（滿分 10 分）`, tone: 'green' },
         { big: C1(cv.gw_compromise.base), k: '閘道被入侵的新增風險', v: 'CVSS 基本分數（未計硬體防護，因管多台門鎖故較高）<br>靠安全晶片、安全開機跟手機獨立授權防守', tone: 'amber' }
       ] },
@@ -348,7 +348,7 @@
     ],
     tags: [
       { at: () => D.GW.tb1Pos(), dx: 60, dy: 36,  align: 'l', text: '第一道邊界：屋內無線傳輸', sub: '單一封包對稱加密，完全不切片' },
-      { at: () => D.GW.tb2Pos(), dx: -56, dy: -30, align: 'r', tone: 'amber', text: '第二道邊界：屋內邊界閘道', sub: 'CVSS 8.0 / 10，重點防守對象' },
+      { at: () => D.GW.tb2Pos(), dx: 72, dy: -26, align: 'l', tone: 'amber', text: '第二道邊界：屋內邊界閘道', sub: 'CVSS 8.0 / 10，重點防守對象' },
       { at: () => D.GW.tb3Pos(), dx: 56, dy: -40, align: 'l', text: '第三道邊界：閘道連往雲端', sub: '傳統加後量子雙重保護與雙向簽章' }
     ]
   });
