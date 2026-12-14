@@ -196,10 +196,17 @@
   }
 
   function start() {
-    D.world.init(D.$('gl'));
+    try {
+      D.world.init(D.$('gl'));
+    } catch (err) {
+      const ld = D.$('loading');
+      if (ld) ld.textContent = '無法啟動 3D 畫面（請開啟瀏覽器硬體加速，或改閱投影片 PDF）';
+      return;
+    }
     for (const p of D.props) p.init(D.world.scene);
     D.steps.forEach((s, n) => { clocks[n] = s.builds.map(() => -1); });
     D.hud.init();
+    D.hud.clock(0, 17 * 60);
     resize();
     addEventListener('resize', resize);
 
