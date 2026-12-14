@@ -286,7 +286,7 @@
         { big: `${Math.round(aCl.success_pct)}%`, k: `舊版加密只切 ${FL.classical.total_frags} 片`, v: '重傳四輪內順利連上線的成功率', tone: 'amber' },
         { big: `${Math.round(aPq.success_pct)}%`, k: `後量子加密要切 ${FL.pqc_compact.total_frags} 片`, v: '缺片的正常封包跟假碎片搶這 4 格', tone: 'red' }
       ] },
-      { t: 'cite', x: 88, y: 735, w: 465, card: true, delay: 0.75, html: '<b>就算改成「滿了踢掉最舊那格」也不夠</b><br>單丟假的第一片雖會被踢掉，<br>但碎片只靠全屋共用無線密碼保護，<br>改塞重複假片段照樣斷線。' }
+      { t: 'cite', x: 88, y: 735, w: 465, card: true, delay: 0.75, html: '<b>就算改成「滿了踢掉最舊那格」也不夠</b><br>單丟假的第一片雖會被踢掉，<br>但碎片只靠全屋共用無線密碼保護，<br>改塞重複假碎片照樣斷線。' }
     ],
     tags: [{ at: () => D.MICRO.slotPos(), dx: -16, dy: -68, align: 'r', tone: 'red', text: '4 個重組槽滿了就丟棄新封包', sub: `逾時 ${s60.timeout} 秒，新來的正常封包直接被丟掉` }]
   });
