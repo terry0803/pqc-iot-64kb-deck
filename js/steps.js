@@ -201,7 +201,7 @@
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.keys': 0, 'micro.dieOpen': 1, 'micro.sram': 1 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 840, delay: 0.65, eyebrow: '第一個瓶頸 · 把 64 KB 拆成 64 格來算', text: '門鎖不做數位簽章，<br>記憶體勉強還塞得下', sub: `門鎖改靠預先寫入的共享金鑰認身分，密碼與緩衝佔 ${kemCryptoBufKb} KB（加預設 18 KB 系統共 ${pKem.total_kb} KB），<br>扣掉密碼與緩衝後，64 KB 裡最多剩 ${pKem.max_os_net_kb.toFixed(1)} KB 可放系統跟無線網路。` },
+      { t: 'title', x: 88, y: 165, w: 880, delay: 0.65, eyebrow: '第一個瓶頸 · 把 64 KB 拆成 64 格來算', text: '門鎖不做數位簽章，<br>記憶體勉強還塞得下', sub: `門鎖改靠預先共享金鑰認身分，密碼與緩衝佔 ${kemCryptoBufKb} KB（加 18 KB 基準共 ${pKem.total_kb} KB），<br>扣掉密碼與緩衝後，64 KB 裡最多剩 ${pKem.max_os_net_kb.toFixed(1)} KB 可放系統跟無線網路。` },
       { t: 'points', x: 88, y: 520, w: 740, delay: 0.8, items: [
         { k: '演算法本身很小，真正佔空間的是無線網路程式', v: `新的金鑰交換計算只要 ${(pKem.crypto_peak_bytes / 1024).toFixed(1)} KB，但要把整套無線網路跑起來非常吃空間。`, tone: 'green' },
         { k: '實際上線還是會撞上兩個麻煩', v: '晶片大廠最基本的 Thread 裝置完整範例就要約 79 KB，而且雲端得替每台門鎖各管一把金鑰。', tone: 'amber' }
@@ -240,7 +240,7 @@
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.dieOpen': 1, 'micro.sram': 1, 'micro.clock': 1 }, sound: 'page'
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 840, delay: 0.35, eyebrow: '第一個瓶頸 · 用時間換空間的省記憶體寫法', text: '改用省記憶體寫法，<br>塞進去了但會變很慢', sub: `密碼與緩衝壓到 ${stkCryptoBufKb} KB（加 18 KB 系統共 ${pStk.total_kb} KB，最多剩 ${pStk.max_os_net_kb.toFixed(1)} KB），<br>以 48 MHz 換算平均簽一次要 0.25 秒、最慢 1.36 秒，卡過 1 秒會害網路誤判斷線重傳。` },
+      { t: 'title', x: 88, y: 165, w: 900, delay: 0.35, eyebrow: '第一個瓶頸 · 用時間換空間的省記憶體寫法', text: '改用省記憶體寫法，<br>塞進去了但會變很慢', sub: `密碼與緩衝壓到 ${stkCryptoBufKb} KB（加 18 KB 基準共 ${pStk.total_kb} KB，系統上限 ${pStk.max_os_net_kb.toFixed(1)} KB），<br>48 MHz 換算平均簽一次 0.25 秒、最慢 1.36 秒，卡過 1 秒會觸發網路重傳。` },
       { t: 'figs', x: 88, y: 525, delay: 0.5, items: [
         { big: `${(pStk.sign_avg_ms_48mhz / 1000).toFixed(2)} 秒`, k: '平均計算數位簽章時間', v: `48 MHz 換算約 ${pStk.sign_avg_ms_48mhz} 毫秒，<br>是一般版 ${fastSignMs} 毫秒的 ${BM.ratios.dsa44_m4fstack_slowdown_vs_m4f} 倍`, tone: 'amber' },
         { big: `${(pStk.sign_max_ms_48mhz / 1000).toFixed(2)} 秒`, k: '最慢單次延遲', v: `換算約 ${MS(pStk.sign_max_ms_48mhz)} 毫秒，<br>超過 1 秒就會觸發網路重傳`, tone: 'red' }
@@ -321,7 +321,7 @@
       set: { 'env.macro': 0.15, 'env.gwKey': 1.0, 'macro.xray': 1, 'micro.xray': 1, 'micro.pulse': 1, 'gw.tb': 0 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 820, delay: 0.4, eyebrow: '程式實作驗證 · 門鎖、屋內邊界閘道、雲端三方對測', text: `三方程式模擬連線實測，<br>${ES.tests_total} 項測試全部過關`, sub: '我們在電腦上寫出門鎖、屋內邊界閘道跟雲端三個程式模擬網路對測，<br>包含手機遠端授權開門，以及換電池斷電重開機後編號不歸零撞號。' },
+      { t: 'title', x: 88, y: 165, w: 940, delay: 0.4, eyebrow: '程式實作驗證 · 門鎖、屋內邊界閘道、雲端三方對測', text: `三方連線模擬實測，<br>${ES.tests_total} 項測試全部過關`, sub: '我們在電腦上寫出門鎖、屋內邊界閘道跟雲端三個程式模擬網路對測，<br>包含手機遠端授權開門，以及換電池斷電重開機後編號不歸零撞號。' },
       { t: 'figs', x: 88, y: 495, delay: 0.55, items: [
         { big: `${ES.legit_delivered}`, k: '筆正常通訊資料', v: '100% 加密成功送到雲端', tone: 'green' },
         { big: `${ES.attack_packets_blocked}`, k: '個惡意攻擊封包', v: '9 項攻防場景全部擋下來', tone: 'cyan' }
@@ -344,7 +344,7 @@
         { big: '移除', k: '門鎖原本的三個弱點', v: `重組槽卡滿、先偷存再解密、假冒簽章<br>原本 CVSS 嚴重度 ${C1(cv.reasm_dos.base)} 到 ${C1(cv.forgery.base)} 分（滿分 10 分）`, tone: 'green' },
         { big: C1(cv.gw_compromise.base), k: '閘道被入侵的新增風險', v: 'CVSS 基本分數（未計硬體防護，因管多台門鎖故較高）<br>靠安全晶片、安全開機跟手機獨立授權防守', tone: 'amber' }
       ] },
-      { t: 'cite', x: 88, y: 745, w: 960, card: true, delay: 0.85, html: `<b>計入硬體防線與攻擊難度後（DREAD，滿分 50 分）：</b>重組槽攻擊 <b>${RK.dread.reasm_dos.total} 分</b> → 閘道被入侵 <b>${RK.dread.gw_compromise.total} 分</b>（同列高風險但好守很多）<br>照零信任做法，不預設相信任何封包，由屋內邊界閘道逐一驗證過才放行。` }
+      { t: 'cite', x: 88, y: 745, w: 1020, card: true, delay: 0.85, html: `<b>計入硬體防線與攻擊難度後（DREAD，滿分 50 分）：</b>重組槽攻擊 <b>${RK.dread.reasm_dos.total} 分</b> → 閘道被入侵 <b>${RK.dread.gw_compromise.total} 分</b>（同列高風險但較好守）<br>照零信任做法，不預設相信任何封包，由屋內邊界閘道逐一驗證過才放行。` }
     ],
     tags: [
       { at: () => D.GW.tb1Pos(), dx: 60, dy: 36,  align: 'l', text: '第一道邊界：屋內無線傳輸', sub: '單一封包對稱加密，完全不切片' },
@@ -399,9 +399,9 @@
       set: { 'env.macro': 1, 'gw.up': 1 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 150, w: 880, delay: 0.55, eyebrow: '趕在 2035 年全面禁用之前', text: '新舊門鎖分開處理，<br>三條路線在 2035 年前換新', sub: '先替新鎖拉高規格，同時替舊鎖補上防線、再分批汰換。' },
+      { t: 'title', x: 88, y: 150, w: 980, delay: 0.55, eyebrow: '趕在 2035 年全面禁用之前', text: '新舊門鎖分開處理，<br>三條路線在 2035 年前換新', sub: '先替新鎖拉高規格，同時替舊鎖補上防線、再分批汰換。' },
       { t: 'strip', x: 88, y: 735, w: 1744, delay: 0.7, card: true, cells: [
-        { k: '現在開始',      big: '提高新買門鎖的硬體門檻', v: '79 KB 基本範例加後量子要 98～111 KB，選 128 KB 以上、支援開機驗證更新；<br>若走預先共享金鑰＋後量子交換仍切 17～19 片，重組槽設 4 格、逾時 1 秒並踢最舊格' },
+        { k: '現在開始',      big: '提高新買門鎖的硬體門檻', v: '79 KB 完整範例加後量子要 98～111 KB，選 128 KB 以上、支援開機驗證更新；<br>若走預先共享金鑰＋後量子交換仍切 17～19 片，重組槽設 4 格、逾時 1 秒並踢最舊格' },
         { k: '2026 到 2027', big: '盤點設備並保護韌體更新', v: '找出會用到 2035 年後的小記憶體設備，只要開機程式還能改，<br>先把韌體更新驗證換成極省空間的「後量子雜湊簽章」（更新時才驗一次）' },
         { k: '2027 到 2030', big: '舊門鎖先加裝屋內閘道',   v: '已經裝在門上的 64 KB 舊門鎖全面交給屋內邊界閘道保護，<br>並排定時程，趕在 2035 年全面禁用前分批換新硬體' }
       ] }
