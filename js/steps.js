@@ -423,7 +423,7 @@
         { k: '實作門鎖、屋內閘道與雲端三個程式連線測試', v: `門鎖只送 ${fB}單一封包不切片，${ES.tests_total} 項功能與攻防測試全部過關，攔下 ${ES.attack_packets_blocked} 個攻擊封包。` },
         { k: '拿掉門鎖三個無線弱點，把防守集中在屋內邊界閘道', v: `閘道 CVSS 基本分 ${C1(cv.gw_compromise.base)} 分（計入硬體防線後 DREAD 由 ${RK.dread.reasm_dos.total} 降到 ${RK.dread.gw_compromise.total} 分），靠安全晶片、安全開機與手機獨立開門防守。` }
       ] },
-      { t: 'title', cls: 'hero', from: 1, x: 88, y: 180, w: 920, delay: 0.45, eyebrow: '這顆 64 KB 的晶片，撐得過量子時代嗎？', text: '感謝聆聽', sub: '64 KB 小晶片撐不住，過渡期交給屋內閘道' },
+      { t: 'title', cls: 'hero', from: 1, x: 88, y: 180, w: 920, delay: 0.45, eyebrow: '這顆 64 KB 的晶片，撐得過量子時代嗎？', text: '感謝聆聽' },
       { t: 'cite', from: 1, x: 88, y: 865, card: true, delay: 0.7, html: '<b>林廷叡　蔡語涵　陳緯哲</b><br>物聯網應用資訊安全與風險管理　｜　課號 MI5124701　｜　授課教師：邱建樺教授' }
     ]
   });
