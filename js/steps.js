@@ -120,7 +120,7 @@
       set: { 'env.macro': 1, 'macro.net': 0, 'macro.tap': 0, 'macro.gates': 1 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 165, w: 860, delay: 0.7, eyebrow: `美國國家標準研究院（NIST）淘汰時程 · ${MO.nist_ir_8547.published.replace('-', ' 年 ')} 月定稿`, text: `${MO.nist_ir_8547.deprecated_after} 年後開始淘汰，<br>${MO.nist_ir_8547.disallowed_after} 年後全面禁用`, sub: '美國 2024 年 8 月公布新標準後，手機跟 Chrome 推個更新就能換，<br>但裝在大門跟牆壁裡的硬體，一裝上去就是用十幾年。' },
+      { t: 'title', x: 88, y: 165, w: 860, delay: 0.7, eyebrow: `美國國家標準暨技術研究院（NIST）淘汰時程 · ${MO.nist_ir_8547.published.replace('-', ' 年 ')} 月定稿`, text: `${MO.nist_ir_8547.deprecated_after} 年後開始淘汰，<br>${MO.nist_ir_8547.disallowed_after} 年後全面禁用`, sub: '美國 2024 年 8 月公布新標準後，手機跟 Chrome 推個更新就能換，<br>但裝在大門跟牆壁裡的硬體，一裝上去就是用十幾年。' },
       { t: 'points', x: 88, y: 515, w: 590, delay: 0.85, items: [
         { k: `${MO.nist_ir_8547.deprecated_after} 年後不建議再用舊版公開金鑰`, v: '舊保護暫時還能過渡，但美國重要聯邦系統要求<br>2030 年底前先換金鑰交換、2031 年底前換掉數位簽章。', tone: 'amber' },
         { k: `${MO.nist_ir_8547.disallowed_after} 年後美國國家標準全面禁用`, v: '到時候全球雲端服務會陸續停掉舊連線，沒換的舊設備<br>不只暴露在破解風險下，還可能連不上線。', tone: 'red' }
@@ -418,7 +418,7 @@
     hud: [
       { t: 'title', to: 0, x: 88, y: 120, w: 920, delay: 0.45, eyebrow: '最後整理重點', text: '64 KB 小晶片撐不住，<br>過渡期交給屋內閘道', sub: '已經裝好的舊門鎖先靠屋內邊界閘道保護、2035 年前分批換新，<br>以後新買的門鎖直接挑 128 KB 以上記憶體。' },
       { t: 'points', to: 0, x: 88, y: 490, w: 940, delay: 0.6, items: [
-        { k: '門鎖 64 KB 記憶體裝不下完整後量子數位簽章', v: `標準寫法要 ${pMut.total_kb} KB 直接超出容量，省記憶體版雖塞得下但最慢卡 1.36 秒（慢 ${BM.ratios.dsa44_m4fstack_slowdown_vs_m4f} 倍）會觸發重傳。` },
+        { k: '門鎖 64 KB 記憶體裝不下完整後量子數位簽章', v: `標準寫法要 ${pMut.total_kb} KB 直接超出容量，省記憶體版雖塞得下但平均耗時變 ${BM.ratios.dsa44_m4fstack_slowdown_vs_m4f} 倍、最慢 1.36 秒會觸發重傳。` },
         { k: `資料切碎成 ${FL.pqc_compact.total_frags} 片，很容易被假碎片卡滿重組槽`, v: `1% 掉片加每 ${Math.round(1 / aPq.attack_pps)} 秒隨機假首片（逾時 ${s60.timeout} 秒、滿格拒收），4 格槽被搶滿，成功率剩 ${Math.round(aPq.success_pct)}%（舊版 ${Math.round(aCl.success_pct)}%）。` },
         { k: '寫出門鎖、閘道、雲端三方連線實測程式', v: `門鎖只送單一封包不切片，${ES.tests_total} 項功能與攻防測試全部過關、攔下 ${ES.attack_packets_blocked} 個攻擊封包。` },
         { k: '拿掉門鎖三個弱點，改把防護集中在屋內邊界閘道', v: `閘道被入侵 CVSS ${C1(cv.gw_compromise.base)} / 10（DREAD 由 ${RK.dread.reasm_dos.total} 降至 ${RK.dread.gw_compromise.total}），靠安全晶片、安全開機跟手機獨立授權防守。` }
