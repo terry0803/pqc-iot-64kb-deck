@@ -71,7 +71,7 @@
     g.fillText('項功能與攻防測試通過', 60 + sw + 30, 452);
     g.fillStyle = '#9FB6D4';
     g.font = '500 28px "Microsoft JhengHei", sans-serif';
-    g.fillText(`正常通訊 ${es.legit_delivered} 筆全數送達 · 攔截 ${es.attack_packets_blocked} 個攻擊封包`, 60 + sw + 30, 500);
+    g.fillText(`正常資料 ${es.legit_delivered} 筆全部收到 · 攔下 ${es.attack_packets_blocked} 個攻擊封包`, 60 + sw + 30, 500);
 
     const n = es.tests_total, bw = (1160 - (n - 1) * 12) / n;
     for (let i = 0; i < n; i++) {
