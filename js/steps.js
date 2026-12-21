@@ -8,9 +8,9 @@
   const ES = d.edge_proxy.summary, RK = d.risks;
 
   D.ACTS = {
-    1: '第一段　量子威脅與換新期限',
-    2: '第二段　64 KB 門鎖的硬體限制',
-    3: '第三段　屋內閘道解法與升級規劃',
+    1: '第一段　量子威脅、期限與門鎖硬體',
+    2: '第二段　記憶體、切片瓶頸與閘道設計',
+    3: '第三段　程式實測、風險與升級規劃',
   };
 
   const dev = MO.devices, byName = n => dev.find(x => x.device.indexOf(n) >= 0);
@@ -69,7 +69,7 @@
     }],
     hud: [
       { t: 'title', cls: 'hero', x: 88, y: 132, w: 980, delay: 0.1, eyebrow: '物聯網應用資訊安全與風險管理　期末專題', text: '這顆 64 KB 的晶片，<br>撐得過量子時代嗎？', sub: '手機跟電腦更新軟體就能防量子電腦，<br>但大門上只有 64 KB 的智慧門鎖要怎麼辦？' },
-      { t: 'text', x: 88, y: 520, w: 720, card: true, delay: 0.2, html: `<b>今天報告的三個部分</b><div style="display:flex;flex-direction:column;gap:calc(10 * var(--u));margin-top:calc(10 * var(--u));font-size:calc(22 * var(--u))"><span>① 為什麼門鎖躲不過這波加密升級</span><span>② 64 KB 門鎖在記憶體與無線網路的限制</span><span>③ 屋內轉接解法、程式實測與換新規劃</span></div>` },
+      { t: 'text', x: 88, y: 520, w: 720, card: true, delay: 0.2, html: `<b>今天報告的三個部分</b><div style="display:flex;flex-direction:column;gap:calc(10 * var(--u));margin-top:calc(10 * var(--u));font-size:calc(22 * var(--u))"><span>① 量子威脅、淘汰期限與門鎖硬體限制</span><span>② 記憶體與無線瓶頸，以及屋內閘道設計</span><span>③ 程式實測、三層風險與換新規劃</span></div>` },
       { t: 'cite', x: 88, y: 816, card: true, delay: 0.25, html: '<b>林廷叡　蔡語涵　陳緯哲</b><br>授課教師：邱建樺教授　｜　課號 MI5124701' }
     ]
   });
@@ -144,9 +144,9 @@
     ]
   });
 
-  /* ===== 6 門鎖的晶片與無線網路（第二段開始） ===== */
+  /* ===== 6 門鎖的晶片與無線網路 ===== */
   S.push({
-    id: 'step-06-lock', act: 2, who: 'B', name: '門鎖的晶片與無線網路',
+    id: 'step-06-lock', act: 1, who: 'A', name: '門鎖的晶片與無線網路',
     builds: [
       { tab: '乾電池與省電無線', cam: CAM.s06a, dur: 2.1, scale: '50 公分', set: { 'env.macro': 0.25, 'env.microKey': 0.85, 'micro.open': 0 } },
       { tab: '電路板兩項限制', cam: CAM.s06b, dur: 1.7, scale: '12 公分', set: { 'env.macro': 0.1, 'env.microKey': 1.0, 'micro.open': 1 }, sound: 'thud' }
@@ -172,7 +172,7 @@
     ['新版數位簽章', md.sig_bytes],
   ];
   S.push({
-    id: 'step-07-size', act: 2, who: 'B', name: '新舊鑰匙與簽章有多大',
+    id: 'step-07-size', act: 1, who: 'A', name: '新舊鑰匙與簽章有多大',
     builds: [{
       tab: '體積放大近 38 倍', cam: CAM.s07, dur: 1.9, scale: '5 公分',
       set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.keys': 1 }
@@ -190,7 +190,7 @@
     }))
   });
 
-  /* ===== 8 只換鑰匙要多少記憶體 ===== */
+  /* ===== 8 只換鑰匙要多少記憶體（第二段開始） ===== */
   S.push({
     id: 'step-08-kem', act: 2, who: 'B', name: '只換鑰匙要多少記憶體',
     builds: [{
@@ -285,9 +285,9 @@
     tags: [{ at: () => D.MICRO.slotPos(), dx: 36, dy: -34, align: 'l', tone: 'red', text: '4 格滿了就不收新封包', sub: `每格最多等 ${s60.timeout} 秒，新碎片進不來` }]
   });
 
-  /* ===== 13 屋內邊界閘道的分工設計（第三段開始） ===== */
+  /* ===== 13 屋內邊界閘道的分工設計 ===== */
   S.push({
-    id: 'step-13-local', act: 3, who: 'C', name: '屋內邊界閘道的分工設計',
+    id: 'step-13-local', act: 2, who: 'B', name: '屋內邊界閘道的分工設計',
     builds: [
       { tab: '門鎖只送小封包', cam: CAM.run, dur: 1.2, scale: '4 公分', linear: true,
         set: { 'env.macro': 0.05, 'env.microKey': 1.0, 'micro.open': 1, 'micro.dieOpen': 1, 'micro.sram': 0, 'micro.frag': 1, 'micro.flood': 0, 'micro.slots': 0, 'micro.attack': 0, 'micro.pulse': 1 } },
@@ -307,7 +307,7 @@
     ]
   });
 
-  /* ===== 14 門鎖、閘道與雲端的程式實測 ===== */
+  /* ===== 14 門鎖、閘道與雲端的程式實測（第三段開始） ===== */
   S.push({
     id: 'step-14-proto', act: 3, who: 'C', name: '門鎖、閘道與雲端的程式實測',
     builds: [{
