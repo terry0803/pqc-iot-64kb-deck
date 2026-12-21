@@ -10,7 +10,7 @@
   D.ACTS = {
     1: '第一段　量子威脅、期限與門鎖硬體',
     2: '第二段　記憶體、切片瓶頸與閘道設計',
-    3: '第三段　程式實測、風險與升級規劃',
+    3: '第三段　程式實測、風險與實驗限制',
   };
 
   const dev = MO.devices, byName = n => dev.find(x => x.device.indexOf(n) >= 0);
@@ -69,7 +69,7 @@
     }],
     hud: [
       { t: 'title', cls: 'hero', x: 88, y: 132, w: 980, delay: 0.1, eyebrow: '物聯網應用資訊安全與風險管理　期末專題', text: '這顆 64 KB 的晶片，<br>撐得過量子時代嗎？', sub: '手機跟電腦更新軟體就能防量子電腦，<br>但大門上只有 64 KB 的智慧門鎖要怎麼辦？' },
-      { t: 'text', x: 88, y: 520, w: 720, card: true, delay: 0.2, html: `<b>今天報告的三個部分</b><div style="display:flex;flex-direction:column;gap:calc(10 * var(--u));margin-top:calc(10 * var(--u));font-size:calc(22 * var(--u))"><span>① 量子威脅、淘汰期限與門鎖硬體限制</span><span>② 記憶體與無線瓶頸，以及屋內閘道設計</span><span>③ 程式實測、三層風險與換新規劃</span></div>` },
+      { t: 'text', x: 88, y: 520, w: 720, card: true, delay: 0.2, html: `<b>今天報告的三個部分</b><div style="display:flex;flex-direction:column;gap:calc(10 * var(--u));margin-top:calc(10 * var(--u));font-size:calc(22 * var(--u))"><span>① 量子威脅、淘汰期限與門鎖硬體限制</span><span>② 記憶體與無線瓶頸，以及屋內閘道設計</span><span>③ 程式實測、三層風險與實驗限制</span></div>` },
       { t: 'cite', x: 88, y: 816, card: true, delay: 0.25, html: '<b>林廷叡　蔡語涵　陳緯哲</b><br>授課教師：邱建樺教授　｜　課號 MI5124701' }
     ]
   });
@@ -384,19 +384,19 @@
     ]
   });
 
-  /* ===== 18 2035 年前的三階段升級 ===== */
+  /* ===== 18 實測門檻與實作限制 ===== */
   S.push({
-    id: 'step-18-plan', act: 3, who: 'C', name: '2035 年前的三階段升級',
+    id: 'step-18-plan', act: 3, who: 'C', name: '實測門檻與實作限制',
     builds: [{
-      tab: '三階段升級時間表', cam: CAM.s18, dur: 2.0, scale: '380 公尺', linear: true,
+      tab: '實測門檻與限制', cam: CAM.s18, dur: 2.0, scale: '380 公尺', linear: true,
       set: { 'env.macro': 1, 'gw.up': 1 }
     }],
     hud: [
-      { t: 'title', x: 88, y: 160, w: 1040, delay: 0.55, eyebrow: '分階段升級時間表 · 對齊 2030 與 2035', text: '2035 年前的三階段升級', sub: '依廠商規格、原廠韌體更新與舊門鎖過渡，對齊 2030 與 2035 年期限。' },
+      { t: 'title', x: 88, y: 160, w: 1040, delay: 0.55, eyebrow: '實測結果整理 · 硬體門檻與限制', text: '實測門檻與實作限制', sub: '對照實驗數據看舊門鎖做法、新晶片門檻，以及這次實作的限制。' },
       { t: 'strip', x: 88, y: 745, w: 1744, delay: 0.7, card: true, cells: [
-        { k: '現在開始',      big: '廠商與採購拉高規格', v: '新門鎖開出 128 KB 以上記憶體（容納 98～111 KB 需求）與短逾時重組槽，並要求可升級開機驗章。' },
-        { k: '2026 到 2027', big: '清查舊機與確認原廠更新', v: '列出會用到 2035 年後的門鎖，確認原廠是否釋出抗量子韌體驗章；沒更新的機型先列汰換名單。' },
-        { k: '2027 到 2030', big: '舊鎖加閘道並分批換新', v: '已裝好的 64 KB 舊門鎖先加裝屋內閘道負責對外連線，在 2035 年全面禁用前分批換成新硬體。' }
+        { k: '64 KB 舊門鎖', big: '走屋內閘道降到 20.4 KB', v: '門鎖改送單一封包不用切片，外網由閘道跑後量子加密，2035 年前還能繼續用。' },
+        { k: '門鎖自己直連雲端', big: '至少 128 KB 與 1 秒逾時', v: '79 KB 系統加後量子加密要 98～111 KB，重組槽等待時間也要從 60 秒縮到 1 秒。' },
+        { k: '這次實作的限制', big: '電腦模擬與舊鎖開機檢查', v: '目前還沒上實體晶片量真實延遲跟耗電；舊門鎖若不能更新開機檢查，閘道也沒辦法補。' }
       ] }
     ]
   });
@@ -411,10 +411,10 @@
     hud: [
       { t: 'title', to: 0, x: 88, y: 135, w: 940, delay: 0.45, eyebrow: '重點整理', text: '專題重點回顧', sub: '回到開頭的問題：這顆 64 KB 的晶片，撐得過量子時代嗎？' },
       { t: 'points', to: 0, x: 88, y: 410, w: 1020, delay: 0.6, items: [
-        { k: '記憶體不夠自己扛', v: `一般寫法雙向簽章要 ${pMut.total_kb} KB 直接爆掉，省記憶體寫法最慢又會拖到 1.36 秒超時。` },
+        { k: '記憶體不夠自己扛', v: `一般寫法雙向簽章要 ${pMut.total_kb} KB 超出上限，省記憶體寫法最慢又會拖到 1.36 秒超時。` },
         { k: '省電無線太容易卡住', v: `雲端回應要切 ${FL.pqc_compact.total_frags} 片，在 60 秒滿格拒收遇假碎片時，四輪內成功率從 ${Math.round(aCl.success_pct)}% 掉到 ${Math.round(aPq.success_pct)}%。` },
         { k: '舊門鎖交給屋內閘道過渡', v: `門鎖改送單一加密小封包只要 ${pEdge.total_kb} KB 不用切片，${ES.tests_total} 項實測全過、攔下 ${ES.attack_packets_blocked} 個攻擊封包。` },
-        { k: '新舊分工對齊 2035 期限', v: `集中防護 CVSS ${C1(cv.gw_compromise.base)} 分的屋內閘道（DREAD 降至 ${RK.dread.gw_compromise.total} 分），舊鎖先過渡、新買直上 128 KB 以上。` }
+        { k: '閘道風險集中與新機門檻', v: `守住 CVSS ${C1(cv.gw_compromise.base)} 分的屋內閘道（DREAD 降至 ${RK.dread.gw_compromise.total} 分），舊鎖先過渡、新機直連至少 128 KB。` }
       ] },
       { t: 'title', cls: 'hero', from: 1, x: 88, y: 180, w: 920, delay: 0.45, eyebrow: '這顆 64 KB 的晶片，撐得過量子時代嗎？', text: '感謝聆聽' },
       { t: 'cite', from: 1, x: 88, y: 865, card: true, delay: 0.7, html: '<b>林廷叡　蔡語涵　陳緯哲</b><br>物聯網應用資訊安全與風險管理　｜　課號 MI5124701　｜　授課教師：邱建樺教授' }
