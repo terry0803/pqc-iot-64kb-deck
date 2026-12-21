@@ -297,7 +297,7 @@
     hud: [
       { t: 'title', x: 88, y: 175, w: 825, delay: 0.55, eyebrow: '過渡解法 · 在屋裡加一台轉接盒', text: '屋內邊界閘道的分工', sub: `安裝時接線寫進獨立 AES-256 鑰匙，平常只送 ${fB}小封包，<br>一包送完不用切片、附遞增編號防舊封包重播，門鎖只要 ${pEdge.total_kb} KB。` },
       { t: 'points', from: 1, x: 88, y: 475, w: 760, delay: 0.25, items: [
-        { k: '後量子加密交給插電的屋內閘道來跑', v: '每把鎖各有獨立鑰匙，拆一把不影響其他鎖；<br>取捨是過渡期閘道看得到開關門時間。', tone: 'green' },
+        { k: '後量子加密交給插電的屋內閘道來跑', v: '每把鎖各有獨立鑰匙，拆一把不影響其他鎖；<br>缺點是換鎖以前閘道看得到開關門時間。', tone: 'green' },
         { k: '遠端開門鑰匙不放閘道，只留手機跟門鎖', v: '每次開門要拿門鎖給的一次性隨機碼算驗證碼，<br>閘道只負責轉傳開門指令跟驗證碼，沒辦法自己開門。', tone: 'cyan' }
       ] }
     ],
@@ -379,7 +379,7 @@
       { t: 'figs', x: 88, y: 485, delay: 0.65, items: [
         { big: `${R0(fMut)} 個`, k: '門鎖直連跑雙向簽章', v: `建一次連線平均封包數<br>要 ${pStk.total_kb} 到 ${pMut.total_kb} KB，來回切很多片`, tone: 'red' },
         { big: `${R0(fPsk)} 個`, k: '共享密碼配新版鑰匙', v: `建一次連線平均封包數<br>要 ${pKem.total_kb} KB，雲端得管每把鎖密碼`, tone: 'amber' },
-        { big: `${R0(2 * ex.edge_proxy_frame.expected_frames)} 個`, k: '屋內邊界閘道轉送', v: `不用建連線，傳狀態加確認封包數<br>只要 ${pEdge.total_kb} KB，過渡期閘道看得到時間`, tone: 'green' }
+        { big: `${R0(2 * ex.edge_proxy_frame.expected_frames)} 個`, k: '屋內邊界閘道轉送', v: `不用建連線，傳狀態加確認封包數<br>只要 ${pEdge.total_kb} KB，換鎖前閘道看得到時間`, tone: 'green' }
       ] }
     ]
   });
