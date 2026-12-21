@@ -103,7 +103,7 @@
       { t: 'title', x: 88, y: 175, w: 920, delay: 0.7, eyebrow: '量子資安威脅', text: '被偷錄與被冒充的風險', sub: '加密封包現在就能在網路上偷偷錄下來存檔，<br>以後大型量子電腦問世，還會多出冒充雲端開門的風險。' },
       { t: 'points', x: 88, y: 470, w: 620, delay: 0.85, items: [
         { k: '現在就能先錄下來，以後再解開', v: '攻擊者先偷錄門鎖傳出的加密封包存著，<br>以後算出連線鑰匙，就能還原住戶進出紀錄。', tone: 'amber' },
-        { k: '以後可能偽造簽章冒充雲端', v: '門鎖靠數位簽章（像防偽印章）確認對方是真的雲端，<br>以後舊版簽章若被破解，外人就能冒充雲端送假開門指令。', tone: 'red' }
+        { k: '以後可能偽造簽章冒充雲端', v: '門鎖靠數位簽章確認對方是真的雲端，<br>以後舊版簽章被破解，攻擊者就能冒充雲端送假開門指令。', tone: 'red' }
       ] }
     ],
     tags: [{ at: () => D.MACRO.tapPos(), dx: 52, dy: -46, align: 'l', tone: 'amber', text: '中途偷錄封包', sub: '複製加密封包存起來以後再解' }]
@@ -256,13 +256,13 @@
       { t: 'title', x: 88, y: 175, w: 880, delay: 0.55, eyebrow: '硬體限制二 · 省電無線網路', text: '一包太小，要切成幾片傳', sub: `一包上限 ${FR.sizes.phy_max} 位元組，扣掉標頭跟加密後，每片只裝 ${FR.sizes.frag_payload} 位元組。<br>雲端傳下來的鑰匙跟簽章要切 ${FL.pqc_compact.total_frags} 片，1% 掉片一次收齊剩 ${q1.pqc_compact.first_round_all_pct.toFixed(1)}%。` },
       { t: 'figs', x: 88, y: 475, delay: 0.7, items: [
         { big: `${FL.pqc_compact.total_frags} 片`, k: '雲端一次回應要切的片數', v: `${N0(FL.pqc_compact.bytes)} 位元組鑰匙與簽章，<br>切碎分批傳送，收到再拼回來`, tone: 'amber' },
-        { big: `${q1.pqc_compact.first_round_all_pct.toFixed(1)}%`, k: '1% 掉片下第一輪收齊機率', v: '漏掉 1 片沒辦法單片補寄，<br>沒拼完的包裹會先佔住門鎖重組槽', tone: 'red' }
+        { big: `${q1.pqc_compact.first_round_all_pct.toFixed(1)}%`, k: '1% 掉片下第一輪收齊機率', v: '漏掉 1 片沒辦法單片補寄，<br>沒拼完的封包會先佔住門鎖重組槽', tone: 'red' }
       ] }
     ],
     tags: [
-      { at: () => D.MICRO.slitPos(), dx: 44, dy: -64, align: 'l', tone: 'amber', text: `封包上限 ${FR.sizes.phy_max} 位元組`, sub: `扣掉信封與加密，每片裝 ${FR.sizes.frag_payload} 位元組` },
+      { at: () => D.MICRO.slitPos(), dx: 44, dy: -64, align: 'l', tone: 'amber', text: `封包上限 ${FR.sizes.phy_max} 位元組`, sub: `扣掉標頭與加密，每片裝 ${FR.sizes.frag_payload} 位元組` },
       { at: () => D.MICRO.packetPos(), dx: 24, dy: -34, align: 'l', text: `${N0(FL.pqc_compact.bytes)} 位元組雲端回應`, sub: '包含新版鑰匙與簽章' },
-      { at: () => D.MICRO.slotPos(), dx: 36, dy: -34, align: 'l', text: `晶片內 ${s60.slots} 格重組槽`, sub: '像 4 張小拼圖桌，拼完才能驗真假' }
+      { at: () => D.MICRO.slotPos(), dx: 36, dy: -34, align: 'l', text: `晶片內 ${s60.slots} 格重組槽`, sub: '收齊碎片拼回原狀，才能驗簽章' }
     ]
   });
 
@@ -278,7 +278,7 @@
       { t: 'title', x: 88, y: 170, w: 880, delay: 0.5, eyebrow: '硬體限制二 · 4 格重組槽干擾模擬', text: '重組槽遇到假碎片的測試', sub: `全屋共用底層無線密碼，拆院子舊燈泡就能拿到並丟假開頭佔位。<br>模擬 4 格滿了拒收、等 ${s60.timeout} 秒，1% 掉片加每 ${Math.round(1 / aPq.attack_pps)} 秒隨機 1 片假開頭。` },
       { t: 'figs', x: 88, y: 465, delay: 0.65, items: [
         { big: `${Math.round(aCl.success_pct)}%`, k: `舊版加密（只切 ${FL.classical.total_frags} 片）`, v: '很快拼完就把格子空出來，<br>最多重試 4 輪內的連線成功率', tone: 'amber' },
-        { big: `${Math.round(aPq.success_pct)}%`, k: `後量子加密（切 ${FL.pqc_compact.total_frags} 片）`, v: '漏片包裹與假碎片塞滿 4 格，<br>最多重試 4 輪內的連線成功率', tone: 'red' }
+        { big: `${Math.round(aPq.success_pct)}%`, k: `後量子加密（切 ${FL.pqc_compact.total_frags} 片）`, v: '漏片封包與假碎片塞滿 4 格，<br>最多重試 4 輪內的連線成功率', tone: 'red' }
       ] },
       { t: 'cite', x: 88, y: 695, w: 500, card: true, delay: 0.75, html: '<b>改成滿格先踢掉最舊的那格？</b><br>雖然能擠掉單純的假開頭，但全屋密碼還是共用，<br>對方改丟假碎片混進正在拼的封包裡，整包一樣拼壞。' }
     ],
