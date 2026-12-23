@@ -151,25 +151,19 @@ body.instant .el, body.instant .tag, body.instant #leaders line, body.instant #l
 
 /* 圖例卡片 */
 .t-legend {
-  display: inline-flex; gap: calc(36 * var(--u));
+  display: inline-flex; gap: calc(44 * var(--u));
   padding: calc(22 * var(--u)) calc(28 * var(--u));
 }
 .t-legend > span {
   display: flex; flex-direction: column; gap: calc(6 * var(--u));
-  padding-left: calc(16 * var(--u));
-  border-left: calc(3 * var(--u)) solid var(--cyan);
   font-size: calc(18 * var(--u)); color: var(--ink-dim); line-height: 1.38;
 }
 .t-legend > span b {
   font-size: calc(30 * var(--u)); font-weight: 700; letter-spacing: 0.02em; color: #FFF;
 }
-.t-legend > span.red { border-left-color: var(--red); }
 .t-legend > span.red b { color: var(--red); }
-.t-legend > span.blue { border-left-color: var(--blue); }
 .t-legend > span.blue b { color: var(--blue); }
-.t-legend > span.green { border-left-color: var(--green); }
 .t-legend > span.green b { color: var(--green); }
-.t-legend > span.amber { border-left-color: var(--amber); }
 .t-legend > span.amber b { color: var(--amber); }
 
 /* 大數字比較排 */
@@ -219,17 +213,11 @@ body.instant .el, body.instant .tag, body.instant #leaders line, body.instant #l
 
 /* 重點說明卡片（左側安全區，2 條精煉技術要點） */
 .t-points {
-  display: flex; flex-direction: column; gap: calc(16 * var(--u));
-  padding: calc(20 * var(--u)) calc(26 * var(--u));
+  display: flex; flex-direction: column; gap: calc(18 * var(--u));
+  padding: calc(22 * var(--u)) calc(28 * var(--u));
 }
 .t-points .pt {
-  padding-left: calc(16 * var(--u));
-  border-left: calc(3 * var(--u)) solid var(--cyan);
 }
-.t-points .pt.red { border-left-color: var(--red); }
-.t-points .pt.amber { border-left-color: var(--amber); }
-.t-points .pt.green { border-left-color: var(--green); }
-.t-points .pt.blue { border-left-color: var(--blue); }
 .t-points .pt .k {
   font-size: calc(19 * var(--u)); font-weight: 700; color: #FFF;
   letter-spacing: 0.02em; margin-bottom: calc(4 * var(--u));
@@ -301,7 +289,6 @@ body.instant .el, body.instant .tag, body.instant #leaders line, body.instant #l
   padding: calc(10 * var(--u)) calc(16 * var(--u));
   background: rgba(8, 14, 26, 0.84);
   border: 1px solid rgba(130, 214, 232, 0.34);
-  border-left: calc(3 * var(--u)) solid var(--cyan);
   border-radius: calc(8 * var(--u));
   backdrop-filter: blur(calc(10 * var(--u)));
   font-size: calc(18 * var(--u)); font-weight: 700; color: #FFF;
@@ -315,9 +302,9 @@ body.instant .el, body.instant .tag, body.instant #leaders line, body.instant #l
   font-size: calc(15 * var(--u)); font-weight: 400; color: var(--ink-dim);
 }
 .tag.mono { font-family: var(--mono); }
-.tag.red { border-left-color: var(--red); border-color: rgba(255, 93, 82, 0.38); }
-.tag.amber { border-left-color: var(--amber); border-color: rgba(245, 176, 65, 0.38); }
-.tag.green { border-left-color: var(--green); border-color: rgba(56, 211, 159, 0.38); }
+.tag.red { border-color: rgba(255, 93, 82, 0.38); }
+.tag.amber { border-color: rgba(245, 176, 65, 0.38); }
+.tag.green { border-color: rgba(56, 211, 159, 0.38); }
 
 /* 右下角 Powers of Ten 光學空間尺度尺 */
 #scaleBar {
